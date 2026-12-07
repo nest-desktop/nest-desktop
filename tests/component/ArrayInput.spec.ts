@@ -40,6 +40,6 @@ describe("ArrayInput", () => {
 
     await wrapper.find("textarea").trigger("blur");
 
-    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(wrapper.emitted("update:modelValue")).toEqual([[[]]]);
   });
 });
