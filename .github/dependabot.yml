@@ -8,7 +8,7 @@ version: 2
 multi-ecosystem-groups:
   python:
     schedule:
-      interval: "weekly"
+      interval: "monthly"
 
 updates:
   # GitHub Actions
@@ -16,7 +16,7 @@ updates:
     # Location of `.github/workflows` in the `root` directory
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 3
     groups:
       # Low risk - merge without much review
@@ -38,7 +38,7 @@ updates:
     # Lock for `package.json` and `pnpm-lock.yaml` in the `root` directory
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 3
     groups:
       # Low risk - merge without much review
@@ -54,7 +54,7 @@ updates:
     # Lock for `.pre-commit-config.yaml` in the `root` directory
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     open-pull-requests-limit: 3
     groups:
       # Low risk - merge without much review
