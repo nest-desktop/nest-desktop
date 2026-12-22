@@ -1,6 +1,6 @@
 services:
   nest-desktop:
-    image: docker-registry.ebrains.eu/nest/nest-desktop:4.2
+    image: docker-registry.ebrains.eu/nest/nest-desktop:4.3
     ports:
       - "54286:54286"
 
