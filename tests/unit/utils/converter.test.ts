@@ -2,7 +2,7 @@
 
 import { expect, test } from "vitest";
 
-import { degToRad, radToDeg, round, toFixed } from "./converter";
+import { degToRad, radToDeg, round, toFixed } from "@/utils/converter";
 
 test("Convert degree to radian.", () => {
   expect(degToRad(0)).toBe(0);
@@ -25,4 +25,8 @@ test("Round values to 2 digits.", () => {
 test("Convert number to string.", () => {
   expect(toFixed(3.14)).toBe("3.1");
   expect(toFixed(6.28)).toBe("6.3");
+});
+
+test("Convert NaN to string.", () => {
+  expect(toFixed(NaN)).toBeNaN();
 });

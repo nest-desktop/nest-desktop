@@ -1,0 +1,54 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  pytest-coverage:
+    runs-on: ubuntu-latest
+    env:
+      UV_CACHE_DIR: /tmp/.uv-cache
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install the project
+        run: uv sync
+
+      - name: Run test with coverage
+        run: |
+          uv run coverage run --source=./nest_desktop -m pytest
+          uv run coverage report
+          uv run coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
+
+  vitest:
+    name: ${{ matrix.project }} tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [unit, component]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          version: 12
+          cache: true
+
+      - name: Install node modules
+        run: pnpm install --frozen-lockfile
+
+      - name: Run ${{ matrix.project }} tests
+        run: pnpm test:${{ matrix.project }} --run

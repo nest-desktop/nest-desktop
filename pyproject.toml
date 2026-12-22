@@ -1,13 +1,9 @@
-[build-system]
-requires = ["setuptools >= 77.0.3"]
-build-backend = "setuptools.build_meta"
-
 [project]
 name = "nest-desktop"
-version = "4.2.0"
+version = "4.3.0"
 description = "A web-based GUI application for spiking neuronal networks"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license-files = ["LICENSE"]
 authors = [
   {name = "Sebastian Spreizer", email = "spreizer@web.de"},
@@ -36,18 +32,78 @@ classifiers = [
   "Operating System :: OS Independent",
 
   # Specify the Python versions you support here.
-  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
-dependencies = []
+dependencies = [
+  "click>=8.5"
+]
+
+[project.optional-dependencies]
+backend = [
+  "nest-server>=3.1",
+  "nest-simulator>=3.11"
+  ]
+
+[project.scripts]
+nest-desktop = "nest_desktop.cli:main"
 
 [project.urls]
 homepage = "https://nest-desktop.github.io"
 repository = "https://github.com/nest-desktop/nest-desktop"
 documentation = "https://nest-desktop.readthedocs.io"
 
-[tool.setuptools]
-package-dir = {"nest_desktop" = "nest_desktop"}
-script-files = ["scripts/nest-desktop"]
+[dependency-groups]
+dev = [
+  "coverage>=7.17",
+  "pre-commit>=4.7",
+  "pytest>=9.1",
+  "ruff>=0.17",
+  "ty>=0.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# exclude-newer = "3 days" # It should be at least 3 days (default cooldown in dependabot).
+
+[tool.uv.build-backend]
+module-name = "nest_desktop"
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests/pytest"]
+
+[tool.ruff]
+# Same as Black.
+line-length = 120
+indent-width = 4
+
+# Assume Python 3.14
+target-version = "py314"
+
+[tool.ruff.lint]
+extend-select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.format]
+# Like Black, use double quotes for strings.
+quote-style = "double"
+
+# Like Black, indent with spaces, rather than tabs.
+indent-style = "space"
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.rules]
+unresolved-attribute = "ignore"
+unresolved-import = "ignore"

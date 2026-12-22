@@ -29,7 +29,7 @@
       </v-list-item>
     </template>
 
-    <template #item="{ index, item, props }">
+    <!-- <template #item="{ index, item, props }">
       <v-list-item :key="index" class="module-item" v-bind="props" title="">
         <template #prepend>
           <v-avatar :text="item.title.slice(0, 2)" class="text-uppercase" size="small" start />
@@ -40,14 +40,14 @@
             class="icon"
             flat
             icon="mdi:mdi-close"
-            size="x-small"
+            size="small"
             @click.stop="moduleStore.removeModule(item.title)"
           />
         </template>
 
         {{ item.title }}
       </v-list-item>
-    </template>
+    </template> -->
   </v-combobox>
 </template>
 
