@@ -17,7 +17,7 @@
   "codeRepository": "git+https://github.com/nest-desktop/nest-desktop",
   "dateModified": "2026-12-22",
   "description": "NEST Desktop is a web-based GUI for the simulation of spiking neuronal networks.",
-  "downloadUrl": "https://files.pythonhosted.org/packages/42/c2/b20022cd38b01dd9c6e58c85edd32fe94fd44b0d2ee9459e78b7fadc66e0/nest_desktop-4.1.0.tar.gz",
+  "downloadUrl": "https://files.pythonhosted.org/packages/64/41/7567e3e3d31206a766c8df5a96464d860fd9f850e540923c1594be0f12de/nest_desktop-4.3.0.tar.gz",
   "issueTracker": "https://github.com/nest-desktop/nest-desktop/issues",
   "keywords": ["NEST", "neuronal simulation", "computational neuroscience", "spiking neuronal networks"],
   "license": "https://spdx.org/licenses/MIT",
